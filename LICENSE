@@ -1,0 +1,101 @@
+PROPRIETARY SOFTWARE LICENSE
+=============================
+
+Copyright (c) 2026 Kawser Islam Shourov.
+All Rights Reserved.
+
+
+1. OWNERSHIP
+
+   This software, including all source code, documentation, configuration
+   files, database schemas, design assets, and accompanying materials
+   (collectively, "the Software"), is the exclusive property of
+   Kawser Islam Shourov ("the Author"). The Software is licensed,
+   not sold.
+
+
+2. PUBLIC INFORMATION
+
+   This public repository contains only the README and license terms.
+   The complete source code is maintained in a separate private
+   repository and is not publicly available.
+
+   The public README is provided solely for the purpose of demonstrating
+   the Author's technical work to prospective clients and employers
+   ("portfolio purpose").
+
+
+3. PROHIBITED ACTIONS
+
+   Without a separate written license agreement signed by the Author,
+   the following are STRICTLY PROHIBITED:
+
+   (a) Using the Software, in whole or in part, in any production,
+       commercial, or non-commercial deployment.
+
+   (b) Copying, modifying, merging, redistributing, sublicensing, or
+       creating derivative works based on the Software.
+
+   (c) Selling, leasing, renting, or otherwise transferring the
+       Software or any rights in it to a third party.
+
+   (d) Removing, altering, or obscuring any copyright notice, license
+       notice, watermark, or attribution contained in the Software or
+       in any portion of it disclosed under a separate license
+       agreement.
+
+   (e) Using any portion of the Software, including text from this
+       README, to train machine-learning models or for any form of
+       automated code generation.
+
+
+4. PERMITTED ACTIONS (NO LICENSE REQUIRED)
+
+   Without prior permission you may:
+
+   (a) View and read the public README for personal evaluation or to
+       review the Author's portfolio.
+
+   (b) Star, watch, fork, or share the public GitHub URL.
+
+   (c) Reference the project name and feature list in technical
+       discussions, blog posts, or articles, provided proper credit
+       is given to the Author.
+
+
+5. COMMERCIAL LICENSING
+
+   To deploy this Software in a production environment, to use any
+   portion of it inside your own product, to receive a demo or source
+   review, or to obtain a customized version, you MUST obtain a paid
+   commercial license from the Author.
+
+   Contact for licensing inquiries:
+
+       Kawser Islam Shourov
+       Email: kawsershourov7733@gmail.com
+       GitHub: https://github.com/kawsershourov
+
+
+6. NO WARRANTY
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+   OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+   CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE
+   SOFTWARE.
+
+
+7. ENFORCEMENT
+
+   Violation of this license is a violation of applicable copyright
+   laws and may result in civil and/or criminal penalties. The Author
+   reserves all legal remedies, including but not limited to:
+
+   - DMCA takedown requests against unauthorized copies
+   - Pursuit of damages and injunctive relief
+   - Notification of the violator's hosting provider and employer
+
+
+END OF LICENSE

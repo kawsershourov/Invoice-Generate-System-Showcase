@@ -1,143 +1,95 @@
 # Invoice Generate System
 
-Monthly internet-service invoicing for **VISION Technologies Limited**.
-Manage clients, then generate every client's invoice for a chosen month in one
-click — with **5% VAT applied automatically** to VAT clients — and print them all
-together or download as PDF.
+A complete **PHP/MySQL monthly invoicing web application** built for ISPs and corporate-service providers. Manages thousands of clients and generates every client's monthly internet-service invoice in one click — with **5% VAT (Musak) applied automatically** to VAT clients, the correct layout chosen per client, and one-click batch print, PDF, and Excel summary exports.
 
-Built with plain **PHP 8.2 + MariaDB/MySQL** (runs on XAMPP, no framework).
+Runs on XAMPP locally, deploys to any cPanel host.
+
+> **Source code is private.** This repository contains the public README only. For a code review, demo, or commercial licensing, please contact me — details below.
 
 ---
 
-## 1. Requirements
+## Highlights
 
-- **XAMPP** with PHP 8.2+ and MySQL/MariaDB (already installed).
-- A Chromium browser for one-click PDF download — **Microsoft Edge ships with
-  Windows 11**, so this works out of the box. (Google Chrome is used if present.)
-- Internet only needed once, if you want to re-run `composer install` for the
-  optional Excel (`.xlsx`) importer.
+### Modules
+- **Clients** — master list with add / edit / delete, real-time AJAX search and pagination built for **2000+ clients**
+- **Multiple IDs per client** — one client can hold several connection IDs (e.g. `879/880/881`)
+- **Monthly bill generation** — pick a service month + invoice date, filter by All / VAT-only / No-VAT, and generate every client's invoice in one run
+- **Two auto-switched layouts** — a **5% VAT (Musak)** invoice and a **No-VAT** invoice, selected automatically by each client's VAT flag (Speed column, VAT rows, Musak line and signatory all adjust)
+- **Dynamic sequential reference numbers** — set a starting number; each invoice auto-increments (`VTL - 1281 - 2026`)
+- **Amount in words** — automatic BDT-in-words on every invoice
+- **Company settings** — editable logo, letterhead, bank/account details, VAT %, signatories, and print-page margins
+- **Users & roles** — user management with a per-permission access grid
+- **Auto backup** — scheduled pure-PHP database snapshots (cPanel cron friendly)
 
-## 2. One-time setup
+### Reports & exports
+- **Batch print** — every invoice rendered one-per-A4-page with the company letterhead, print all together from the browser
+- **Selective print** — tick specific clients or pick a range, with live search, then print or PDF just those
+- **PDF download** — single client or whole batch (browser "Save as PDF" — no server binaries needed on shared hosting)
+- **Top Sheet** — a VAT (Musak) bill-summary cover sheet → screen + **Excel** + **PDF** + print, with grand totals
 
-1. Make sure the project folder is at `c:\xampp\htdocs\Invoice`.
-2. In the **XAMPP Control Panel**, start **Apache** and **MySQL**.
-3. **Create the database** — pick either option:
-   - **phpMyAdmin:** open <http://localhost/phpmyadmin>, click *Import*, choose
-     `sql/schema.sql`, and run it; **or**
-   - **Command line:**
-     ```
-     c:\xampp\mysql\bin\mysql.exe -u root < c:\xampp\htdocs\Invoice\sql\schema.sql
-     ```
-   This creates the `invoice` database, all tables, and the two sample
-   clients from your invoice samples.
-4. *(Optional)* For `.xlsx` import, run `composer install` in the project folder.
-   CSV import always works without this.
-5. Open **<http://localhost/Invoice/>** and sign in.
+### Bulk CSV / Excel import
+- Upload a `.csv` or `.xlsx`, preview every row, then commit inside a transaction
+- Header auto-mapping (flexible column names), in-file duplicate detection, upsert by ID
+- Tolerant number parsing — accepts rates written as `1,200` or `৳1200`
+- Per-row error report before anything is saved
 
-> Database login is the XAMPP default (`root`, no password). If yours differs,
-> edit `config/db.php`.
->
-> If you set up the database *before* the login feature existed, run the auth
-> add-on once: `c:\xampp\mysql\bin\mysql.exe -u root invoice < sql\auth_schema.sql`
+### Security & UX
+- **CSRF protection** on every state-changing request, token tied to the session
+- **Brute-force lockout** — failed-login throttling per IP
+- **bcrypt** password hashing with automatic rehash
+- Hardened sessions (HttpOnly, SameSite, Secure) + security headers (X-Frame-Options, X-Content-Type-Options, Referrer-Policy)
+- **Role-based access control** — six permission keys gate every page and action
+- AJAX live search on list pages (no page reload), toast notifications, and a custom themed confirm modal
+- Automatic base-path detection — runs at a site root or a subfolder with no config change
+- Fully **responsive** for mobile, tablet, laptop and desktop
 
-### 🔑 First login
-Default account — **username `admin`, password `admin123`**.
-**Change the password immediately** (top-right menu → *Change password*), then add
-your own staff under **Users**.
+---
 
-## 3. Logins, users & roles
+## Tech stack
 
-The app requires sign-in. Access is controlled by **roles**:
-
-| Role | Can do |
+| Layer | Technology |
 |---|---|
-| **Administrator** | Everything, incl. managing users & roles |
-| **Manager** | Clients, generate bills, history, company settings |
-| **Operator** | Clients, generate bills, history |
+| Backend | PHP 8.2 with PDO (no framework — clean, deployable anywhere) |
+| Database | MySQL / MariaDB with InnoDB and performance indexes |
+| Frontend | Hand-built responsive CSS (no CDN, works fully offline) |
+| PDF | Headless Chrome/Edge locally; browser "Save as PDF" on shared hosting |
+| Excel | PhpSpreadsheet with automatic CSV fallback |
+| Server | Apache (XAMPP locally / cPanel hosting) with `.htaccess` hardening |
 
-- **Users** screen (admins): add/edit/deactivate staff and assign a role.
-- **Roles** screen (admins): create roles and tick exactly which permissions each
-  one has (manage clients, generate bills, view history, settings, users, roles).
-- **My profile** (top-right menu): everyone can edit their own name/email and
-  change their password.
+---
 
-## 4. How to use it each month
+## Use cases
 
-1. **Settings** (first time only) — confirm company name, address, bank account,
-   reference number, VAT %, and signatory titles. Upload your logo if you want.
-2. **Clients** — add clients, or **Import Excel/CSV** to load many at once.
-   Tick **"Add 5% VAT"** for clients that should get the VAT invoice layout.
-3. **Generate Bills** — choose the **service month** (defaults to last month),
-   the **invoice date**, and which clients (All / VAT only / No-VAT only), then
-   **Generate**. Every active client gets an invoice; VAT is added automatically.
-4. On the results page: **Print all** (your browser's print dialog → choose your
-   printer, or *Save as PDF*) or **Download PDF** for one combined file.
-5. **History** — every monthly run is saved; reprint or re-download any month.
+Built for and used by **VISION Technologies Ltd**, Pabna, Bangladesh.
+Adaptable for any business that needs to:
+- Bill a large, growing client base on a fixed monthly cycle
+- Apply VAT automatically to some customers and not others, with the correct invoice format for each
+- Print or PDF hundreds of invoices in one batch, plus a VAT summary cover sheet
+- Bulk-import legacy client data from CSV / Excel
+- Operate under per-user permission controls with audit-safe, snapshotted invoice history
 
-### The two invoice layouts (chosen automatically)
+---
 
-| | **VAT client** | **No-VAT client** |
-|---|---|---|
-| Speed column | hidden | shown (e.g. 40 Mbps) |
-| Totals | Sub Total → VAT (5%) → Grand Total | single Total |
-| "Enclose: Musak-6.3" line | shown | hidden |
-| Signatory | DGM - Operation | AGM - Operation |
+## Licensing
 
-## 5. Import file format (CSV or XLSX)
+This is **commercial software**. The source code is licensed per deployment.
 
-A header row is required. Recognised columns (extra columns are ignored):
+If you would like to:
+- See a **live demo** of the system
+- **Buy a license** for your ISP / service company
+- Discuss a **customized version**
+- Review the **source code** privately
 
-| Column | Required | Notes |
-|---|---|---|
-| `id_no` | ✅ | Customer ID shown on the invoice (must be unique) |
-| `ref_no` | | This client's "Ref : No." (e.g. `VTL - 1280 - 2026`) |
-| `name` | ✅ | Client / company name |
-| `address_line1` | | First address line |
-| `address_line2` | | Second address line |
-| `speed` | | e.g. `40 Mbps` (No-VAT layout) |
-| `rate` | | Monthly amount, e.g. `600` |
-| `has_vat` | | `1`/`yes`/`vat` = 5% VAT, else no VAT |
-| `status` | | `active` (default) or `inactive` |
-| `remarks` | | Optional |
+please contact:
 
-Existing clients (same `id_no`) are **updated**; new ones are **added**.
-Download a ready-made template from the **Import** page.
+**Kawser Islam Shourov**
+Email: kawsershourov7733@gmail.com
+GitHub: [@kawsershourov](https://github.com/kawsershourov)
 
-## 6. PDF notes
+---
 
-**Download PDF** works on any host:
+## License
 
-- **Local XAMPP** (or any server with `exec` + Chrome/Edge): one-click direct
-  `.pdf` download, rendered by headless Chrome/Edge. Set `CHROME_PATH` in
-  `config/db.php` to force a specific browser.
-- **cPanel / shared hosting** (no Chrome, `exec` disabled): the button opens the
-  printable view and your browser's **"Save as PDF"** dialog — identical output,
-  nothing to install. The app detects this automatically (`serverPdfAvailable()`).
+Copyright © 2026 Kawser Islam Shourov. All Rights Reserved.
 
-## 7. Project layout
-
-Page files are grouped into folders; only the entry points stay in the root.
-
-```
-index.php  login.php  logout.php       Entry points (root)
-config/db.php            Database connection + settings (BASE_URL = "/Invoice")
-includes/                helpers, auth, import logic, admin sidebar/topbar
-templates/invoice_template.php          The invoice renderer (both layouts)
-assets/css/  print.css (A4) + style.css (admin)   |  assets/img/  logo
-clients/     clients, client_form, client_delete, import, preview
-billing/     generate, batches, batch_print, invoice_pdf
-account/     profile (+ change password)
-admin/       users, user_form, roles, role_form, settings
-sql/schema.sql           Full structure + seed   |  sql/auth_schema.sql  login add-on
-uploads/                 Temp files for import / PDF (auto-cleaned)
-```
-
-> Pages live in sub-folders but the app still works from any depth thanks to a
-> `<base href>` tag + the `url()` helper. If you ever rename the project folder,
-> update `BASE_URL` in `config/db.php`.
-
-## 8. Tips for 2000+ clients
-
-- The client list is searchable and paginated, so it stays fast.
-- For a big monthly print, use the **All / VAT only / No-VAT only** filter on the
-  print page to split the job, or print in your browser in ranges.
+See [LICENSE](LICENSE) for the full proprietary license terms.
